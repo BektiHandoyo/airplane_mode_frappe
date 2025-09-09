@@ -1,0 +1,2 @@
+{% set airplane = frappe.get_doc('Airplane', doc.airplane) %}
+Airplane {{airplane.model}}, carrying {{airplane.capacity}} passengers, is scheduled for departure tomorrow, {{frappe.utils.format_date(doc.departure_date, "d MMMM, YYYY")}}, at {{doc.departure_time}}. The flight from {{doc.source_airport}} ({{doc.source_airport_code}}) to {{doc.destination_airport}} ({{doc.destination_airport_code}}) will have a duration of {{frappe.utils.format_duration(doc.departure_duration)}}. All authorized personnel, please ensure all preparations are complete.

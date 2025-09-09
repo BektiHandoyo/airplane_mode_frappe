@@ -1,0 +1,11 @@
+{% set shop = doc %}
+
+<div class="card my-2">
+	<div class="card-body">
+		<h5 class="card-title">{{ shop.shop_name }}</h5>
+		<p>
+			{{ shop.airport }} ({{ shop.airport_code }})
+		</p>
+		<a style="color: #007bff !important;" href="{{ shop.route or shop.name }}" class="link-primary">View Flight</a>
+	</div>
+</div>

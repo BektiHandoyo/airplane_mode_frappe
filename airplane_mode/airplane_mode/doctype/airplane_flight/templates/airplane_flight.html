@@ -1,0 +1,29 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<h2>{{ title |e }}</h1>
+<h4>Flight Details</h4>
+<ul>
+    <li>Airline: {{ frappe.get_doc("Airplane",airplane).airline }}</li>
+    <li>
+        <div class="w-100 flex-row d-flex align-items-center">        
+            <span class="pr-1">
+                {{doc.source_airport_code}} 
+            </span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg>
+            <span class="pl-1">
+                {{doc.destination_airport_code}}
+            </span>
+        </div>
+    </li>
+    <li>
+        {{doc.departure_date}} | {{doc.departure_time}}
+    </li>
+    <li>
+        Duration: {{frappe.utils.format_duration(doc.departure_duration)}}
+    </li>
+</ul>
+<a class="btn btn-primary p-3" href="/book-flight-ticket-web-form/new?flight={{doc.name}}" role="button" style="background-color: #007bff !important; font-size: medium;">Book Flights</a>
+{% endblock %}
+
+<!-- this is a sample default web page template -->

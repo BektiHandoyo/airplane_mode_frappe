@@ -1,0 +1,64 @@
+{% set lease = doc %}
+<!-- <div class="col-md-4 mb-4">
+	<div class="card shadow-sm">
+		<div class="card-body">
+			<h5 class="card-title">{{ lease.name }}</h5>
+			<h6 class="card-subtitle mb-2 text-muted">
+				{{ lease.airport }} ({{ lease.airport_code }})
+			</h6>
+			<p class="card-text">
+				<strong>Area:</strong> {{ lease.area }} m²
+			</p>
+			<p>
+				<strong>Status:</strong>
+				<span class="badge 
+              {% if lease.status == 'Vacant' %}
+                bg-secondary
+              {% elif lease.status == 'Occupied' %}
+                bg-primary
+              {% else %}
+                bg-danger
+              {% endif %}
+            ">
+					{{ lease.status }}
+				</span>
+			</p>
+			<a href="{{ lease.route or lease.name }}" class="btn btn-outline-primary btn-sm">
+				View Details
+			</a>
+		</div>
+	</div>
+</div> -->
+
+<div class="card my-2">
+	<div class="card-body">
+		<span></span>
+		<h5 class="card-title">
+			{{ lease.name }}
+			<span class="badge" style="
+              {% if lease.status == 'Vacant' %}
+                background-color: #f3f3f3;
+				color: #525252;
+              {% elif lease.status == 'Occupied' %}
+                background-color: #edf6fd;
+				color: #0070cc;
+              {% else %}
+            	background-color: #fff0f0;
+				color: #b52a2a;
+              {% endif %}
+
+			">{{ lease.status }}</span> 
+		</h5>
+		<ul class="list-unstyled">
+			<li class="card-text">
+				{{ lease.airport }} ({{ lease.airport_code }})
+			</li>
+			<li>
+				Area: {{ lease.area }} m²
+			</li>
+			<!-- <li>Status : </li> -->
+		</ul>
+		<a style="color: #007bff !important;" href="{{ lease.route or lease.name }}" class="link-primary">View Flight</a>
+	</div>
+</div>
+<!-- this is a sample default list template -->

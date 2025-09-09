@@ -1,0 +1,110 @@
+{% set lease = doc %}
+
+{% block head %}
+<link rel="stylesheet" href="/assets/airplane_mode/css/picnic.css">
+<style>
+  .unit-hero {
+    background: #f9fafb;
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .unit-hero h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+  }
+  .unit-hero small {
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+
+  .unit-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .status-vacant {
+    background-color: #f3f3f3;
+    color: #525252;
+  }
+  .status-occupied {
+    background-color: #edf6fd;
+    color: #0070cc;
+  }
+  .status-maintenance {
+    background-color: #fff0f0;
+    color: #b52a2a;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0.8rem 1rem;
+    margin: 1.5rem 0;
+  }
+  dt {
+    font-weight: 600;
+    color: #374151;
+  }
+  dd {
+    margin: 0;
+    color: #111827;
+  }
+
+  footer {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: space-between; */
+  }
+
+  .button {
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="unit-hero">
+  <h1>{{ lease.name }}</h1>
+  <small>{{ lease.airport }} ({{ lease.airport_code }})</small>
+</div>
+
+<div class="unit-container">
+  <dl>
+    <dt>Area</dt>
+    <dd>{{ lease.area }} m²</dd>
+
+    <dt>Status</dt>
+    <dd>
+      <span class="status-badge
+        {% if lease.status == 'Vacant' %}status-vacant{% elif lease.status == 'Occupied' %}status-occupied{% else %}status-maintenance{% endif %}
+      ">
+        {{ lease.status }}
+      </span>
+    </dd>
+  </dl>
+
+  <footer>
+    <a class="button" href="/units">← Back to Lease Units</a>
+    <a class="button success" href="/shop-leads/new?lease_unit={{ lease.name }}">
+      I'm Interested in This Unit
+    </a>
+  </footer>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% set shop = doc %}
+
+{% block head %}
+<link rel="stylesheet" href="/assets/airplane_mode/css/picnic.css">
+<style>
+  .shop-hero {
+    background: #f5f5f5;
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+  .shop-hero h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+  }
+  .shop-hero small {
+    color: #666;
+    font-size: 0.9rem;
+  }
+
+  .shop-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .shop-badge {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    background: #eef2f7;
+    color: #333;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .shop-details {
+    margin-top: 1.5rem;
+  }
+
+  .shop-details dl {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0.7rem 1rem;
+    margin: 1rem 0;
+  }
+
+  .shop-details dt {
+    font-weight: 600;
+    color: #555;
+  }
+
+  .shop-details dd {
+    margin: 0;
+    color: #222;
+  }
+
+  footer {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .button {
+    background: #007BFF;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    transition: background 0.2s;
+  }
+
+  .button:hover {
+    background: #0056b3;
+  }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="shop-hero">
+  <h1>{{ shop.shop_name }}</h1>
+  <small>{{ shop.airport }} ({{ shop.airport_code }})</small>
+</div>
+
+<div class="shop-container card">
+    <a class="button" href="/shops">← Back to Shops</a>
+
+  <section class="shop-details">
+    <dl>
+      <dt>Lease Unit</dt>
+      <dd>{{ shop.lease_unit }}</dd>
+
+      <dt>Occupant</dt>
+      <dd>{{ shop.occuptant }}</dd>
+
+      <dt>Contract</dt>
+      <dd>{{ shop.contract }}</dd>
+    </dl>
+  </section>
+</div>
+{% endblock %}

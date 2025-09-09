@@ -5,6 +5,10 @@ app_description = "hypothetical flight ticket system"
 app_email = "subektisuryo849@gmail.com"
 app_license = "mit"
 
+fixtures = [
+    "Shop Type"
+]
+
 # Apps
 # ------------------
 
@@ -143,7 +147,13 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+scheduler_events = {
+    "cron": {
+        "15 06 * * *" : [
+            "airplane_mode.airport_shop_management.scheduele_job.lease_contract.expire_contracts",
+            "airplane_mode.airport_shop_management.scheduele_job.payment_reminder.send_rent_reminders"
+        ]
+    }
 # 	"all": [
 # 		"airplane_mode.tasks.all"
 # 	],
@@ -159,7 +169,7 @@ app_license = "mit"
 # 	"monthly": [
 # 		"airplane_mode.tasks.monthly"
 # 	],
-# }
+}
 
 # Testing
 # -------
